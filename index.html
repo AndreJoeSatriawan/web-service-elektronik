@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salsabila Jaya Teknik | Jasa Service AC, Kulkas & Mesin Cuci Bekasi - Jakarta</title>
+    <meta name="description" content="Layanan service elektronik panggilan ke rumah (Home Service) bergaransi untuk AC, Kulkas, dan Mesin Cuci di area Bekasi & Jakarta. Teknisi berpengalaman & biaya transparan.">
+
+    <!-- Favicon dari folder images/ -->
+    <link rel="icon" type="image/png" href="images/favicon/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon/favicon.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Konfigurasi Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb', // Biru Utama
+                            700: '#1d4ed8', // Biru Gelap Hover
+                            900: '#1e3a8a', // Navy Profesional
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Menghubungkan ke File CSS Terpisah -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. HEADER & NAVIGASI RESPONSIF                                        -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Nama Usaha -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <!-- Logo Bengkel dari folder images/ (ganti nama file jika berbeda) -->
+                    <img src="images/logo/logo.png" alt="Logo Salsabila Jaya Teknik" class="w-11 h-11 rounded-xl object-contain shadow-sm group-hover:scale-105 transition">
+                    <div>
+                        <span class="block font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight leading-none">
+                            Salsabila <span class="text-brand-600">Jaya Teknik</span>
+                        </span>
+                        <span class="text-xs font-medium text-slate-500">Spesialis Service Elektronik</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#layanan" class="hover:text-brand-600 transition">Layanan</a>
+                    <a href="#keunggulan" class="hover:text-brand-600 transition">Keunggulan</a>
+                    <a href="#cara-kerja" class="hover:text-brand-600 transition">Cara Kerja</a>
+                    <a href="#testimoni" class="hover:text-brand-600 transition">Testimoni</a>
+                    <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
+                </nav>
+
+                <!-- Tombol CTA Header & Hamburger Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/6281381093162?text=Halo%20Salsabila%20Jaya%20Teknik%2C%20saya%20butuh%20bantuan%20service%20elektronik." 
+                       target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition transform hover:-translate-y-0.5">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Hubungi Teknisi</span>
+                    </a>
+
+                    <!-- Tombol Menu Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Navigasi Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#layanan" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Layanan Kami</a>
+            <a href="#keunggulan" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Keunggulan</a>
+            <a href="#cara-kerja" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Cara Pemesanan</a>
+            <a href="#testimoni" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Testimoni Pelanggan</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Tanya Jawab (FAQ)</a>
+            <div class="pt-2">
+                <a href="https://wa.me/6281381093162?text=Halo%20Salsabila%20Jaya%20Teknik%2C%20saya%20ingin%20konsultasi%20perbaikan%20elektronik." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-center gap-2 w-full bg-emerald-600 text-white font-bold py-3.5 rounded-xl shadow-md">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Chat WhatsApp Sekarang</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION DENGAN FORM KONSULTASI CEPAT                          -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-brand-50/80 via-white to-slate-50 pt-10 pb-16 lg:pt-20 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Kolom Kiri: Copywriting Proposisi Nilai -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-700 text-xs sm:text-sm font-bold mb-6">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-600"></span>
+                        </span>
+                        <span>Layanan Home Service Area Bekasi & Jakarta</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
+                        AC Tidak Dingin, Kulkas Rusak, atau Mesin Cuci Bermasalah? <span class="text-brand-600">Kami Bereskan di Tempat!</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Tidak perlu repot angkut barang ke bengkel. Teknisi profesional <strong>Salsabila Jaya Teknik</strong> siap datang langsung ke rumah, kos, atau kantor Anda dengan diagnosa akurat, biaya transparan, dan <strong>garansi penuh</strong>.
+                    </p>
+
+                    <!-- Tombol CTA Utama -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                        <a href="https://wa.me/6281381093162?text=Halo%20Salsabila%20Jaya%20Teknik%2C%20saya%20ingin%20panggil%20teknisi%20ke%20lokasi%20saya." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-emerald-600/25 transition transform hover:-translate-y-0.5">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Panggil Teknisi via WhatsApp</span>
+                        </a>
+                        <a href="#layanan" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold text-base px-7 py-4 rounded-2xl transition">
+                            <span>Lihat Daftar Layanan</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Indikator Kepercayaan Singkat -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl font-extrabold text-slate-900">100%</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium">Pengerjaan di Tempat</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-brand-600">30 Hari</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium">Garansi Resmi Servis</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-slate-900">4.9/5</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium">Kepuasan Pelanggan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Form Booking Cepat ke WhatsApp -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-100">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center">
+                                <i data-lucide="calendar-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-extrabold text-slate-900">Booking Jadwal Teknisi</h2>
+                                <p class="text-xs text-slate-500">Isi data singkat, langsung terhubung ke WhatsApp</p>
+                            </div>
+                        </div>
+
+                        <form id="wa-booking-form" class="space-y-4">
+                            <div>
+                                <label for="nama" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Lengkap</label>
+                                <input type="text" id="nama" required placeholder="Contoh: Budi Santoso"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none transition">
+                            </div>
+
+                            <div>
+                                <label for="perangkat" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Perangkat yang Rusak</label>
+                                <select id="perangkat" required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none transition">
+                                    <option value="AC (Air Conditioner)">AC (Cuci, Isi Freon, Perbaikan)</option>
+                                    <option value="Kulkas / Freezer / Showcase">Kulkas / Freezer / Showcase</option>
+                                    <option value="Mesin Cuci (1 Tabung / Front Loading)">Mesin Cuci (Top / Front Loading)</option>
+                                    <option value="Dispenser / Pompa Air">Dispenser / Pompa Air</option>
+                                    <option value="Elektronik Rumah Tangga Lainnya">Elektronik Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="keluhan" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Keluhan Singkat</label>
+                                <input type="text" id="keluhan" required placeholder="Contoh: AC tidak dingin & netes air"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none transition">
+                            </div>
+
+                            <div>
+                                <label for="lokasi" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Area / Kecamatan (Bekasi & Jakarta)</label>
+                                <input type="text" id="lokasi" required placeholder="Contoh: Jatiasih, Bekasi Selatan"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none transition">
+                            </div>
+
+                            <button type="submit"
+                                class="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md shadow-brand-600/25 transition cursor-pointer mt-2">
+                                <span>Kirim Keluhan ke WhatsApp</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                            <p class="text-[11px] text-center text-slate-400">
+                                Respon cepat dalam &lt; 10 menit pada jam operasional (07.30 - 18.00 WIB).
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. DAFTAR LAYANAN & CAKUPAN KERUSAKAN                                 -->
+    <!-- ===================================================================== -->
+    <section id="layanan" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-6xl mx-auto mb-14">
+                <span class="text-brand-600 font-bold text-sm tracking-wider uppercase">Layanan Spesialis Kami</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-3xl xl:text-4xl lg:whitespace-nowrap font-extrabold text-slate-900 mt-2 mb-8">
+                    Solusi Lengkap Perbaikan Elektronik Rumah & Kantor
+                </h2>
+
+                <!-- Grid Logo Merek Elektronik yang Ditangani -->
+                <div class="bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 rounded-3xl p-6 sm:p-10 shadow-xl shadow-brand-900/20">
+                    <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-brand-100 mb-6">
+                        Berbagai Merek Elektronik yang Kami Tangani
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 items-center justify-items-center">
+                        <!-- 1. Midea -->
+                        <div class="bg-white rounded-2xl w-full h-16 sm:h-20 flex items-center justify-center px-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <svg viewBox="0 0 160 50" class="h-10 sm:h-11 w-auto" aria-label="Midea">
+                                <path d="M32 8 C18 8, 10 18, 10 28 C10 38, 19 44, 29 44 C38 44, 44 37, 46 28 C44 34, 38 39, 30 39 C21 39, 15 33, 15 26 C15 18, 22 12, 31 12 C37 12, 42 15, 44 20 C43 13, 38 8, 32 8 Z" fill="#0093D0"/>
+                                <path d="M23 36 L28 19 L34 31 L40 19 L44 36" fill="none" stroke="#0093D0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <text x="49" y="36" fill="#0093D0" font-family="Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5">idea</text>
+                            </svg>
+                        </div>
+
+                        <!-- 2. CHANGHONG -->
+                        <div class="bg-white rounded-2xl w-full h-16 sm:h-20 flex items-center justify-center px-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <svg viewBox="0 0 180 40" class="h-8 sm:h-9 w-auto" aria-label="Changhong">
+                                <text x="90" y="27" text-anchor="middle" fill="#E60012" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="20" letter-spacing="0.5">CHANGHONG</text>
+                            </svg>
+                        </div>
+
+                        <!-- 3. AUHTECH -->
+                        <div class="bg-white rounded-2xl w-full h-16 sm:h-20 flex items-center justify-center px-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <svg viewBox="0 0 160 46" class="h-10 sm:h-11 w-auto" aria-label="Auhtech">
+                                <rect x="10" y="5" width="140" height="36" rx="3" fill="#FF0000"/>
+                                <text x="80" y="31" text-anchor="middle" fill="#FFFFFF" font-family="Impact, 'Arial Narrow', sans-serif" font-weight="700" font-size="24" letter-spacing="1.5">AUHTECH</text>
+                            </svg>
+                        </div>
+
+                        <!-- 4. TOSHIBA -->
+                        <div class="bg-white rounded-2xl w-full h-16 sm:h-20 flex items-center justify-center px-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <svg viewBox="0 0 170 40" class="h-8 sm:h-9 w-auto" aria-label="Toshiba">
+                                <text x="85" y="27" text-anchor="middle" fill="#FF0000" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="22" letter-spacing="1.5">TOSHIBA</text>
+                            </svg>
+                        </div>
+
+                        <!-- 5. DAIKIN -->
+                        <div class="bg-white rounded-2xl w-full h-16 sm:h-20 flex items-center justify-center px-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <svg viewBox="0 0 175 42" class="h-9 sm:h-10 w-auto" aria-label="Daikin">
+                                <polygon points="8,10 34,10 8,33" fill="#5BC2E7"/>
+                                <polygon points="8,10 21,10 8,22" fill="#111111"/>
+                                <text x="40" y="29" fill="#111111" font-family="'Arial Black', Arial, sans-serif" font-style="italic" font-weight="900" font-size="21" letter-spacing="1">DAIKIN</text>
+                            </svg>
+                        </div>
+
+                        <!-- 6. GENERAL -->
+                        <div class="bg-white rounded-2xl w-full h-16 sm:h-20 flex items-center justify-center px-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <svg viewBox="0 0 175 40" class="h-8 sm:h-9 w-auto" aria-label="General">
+                                <circle cx="18" cy="20" r="9" fill="#E60012"/>
+                                <path d="M19 13 L14 21 L18 21 L17 27 L22 19 L18 19 Z" fill="#FFFFFF"/>
+                                <text x="32" y="26" fill="#E60012" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="19" letter-spacing="1">GENERAL</text>
+                            </svg>
+                        </div>
+
+                        <!-- 7. Dash -->
+                        <div class="bg-white rounded-2xl w-full h-16 sm:h-20 flex items-center justify-center px-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <svg viewBox="0 0 120 48" class="h-11 sm:h-12 w-auto" aria-label="Dash">
+                                <rect x="26" y="3" width="68" height="42" rx="6" fill="#0095D9"/>
+                                <text x="60" y="32" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" letter-spacing="-0.5">Dash</text>
+                            </svg>
+                        </div>
+
+                        <!-- 8. LG -->
+                        <div class="bg-white rounded-2xl w-full h-16 sm:h-20 flex items-center justify-center px-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <svg viewBox="0 0 130 48" class="h-11 sm:h-12 w-auto" aria-label="LG">
+                                <circle cx="34" cy="24" r="18" fill="#A50034"/>
+                                <path d="M34 11 A13 13 0 1 0 47 24 H37" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+                                <polyline points="34,16 34,26 39,26" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="28" cy="19" r="1.8" fill="#FFFFFF"/>
+                                <text x="60" y="33" fill="#4B5563" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="26">LG</text>
+                            </svg>
+                        </div>
+
+                        <!-- 9. Panasonic -->
+                        <div class="bg-white rounded-2xl w-full h-16 sm:h-20 flex items-center justify-center px-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <svg viewBox="0 0 175 40" class="h-8 sm:h-9 w-auto" aria-label="Panasonic">
+                                <text x="87" y="27" text-anchor="middle" fill="#002F87" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="21" letter-spacing="-0.3">Panasonic</text>
+                            </svg>
+                        </div>
+
+                        <!-- 10. MITSUBISHI -->
+                        <div class="bg-white rounded-2xl w-full h-16 sm:h-20 flex items-center justify-center px-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <svg viewBox="0 0 185 44" class="h-9 sm:h-10 w-auto" aria-label="Mitsubishi">
+                                <polygon points="20,7 25,16 20,25 15,16" fill="#E60012"/>
+                                <polygon points="20,25 30,25 35,34 25,34" fill="#E60012"/>
+                                <polygon points="20,25 10,25 5,34 15,34" fill="#E60012"/>
+                                <text x="41" y="30" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="16.5" letter-spacing="0.5">MITSUBISHI</text>
+                            </svg>
+                        </div>
+
+                        <!-- 11. SHARP -->
+                        <div class="bg-white rounded-2xl w-full h-16 sm:h-20 flex items-center justify-center px-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <svg viewBox="0 0 165 40" class="h-8 sm:h-9 w-auto" aria-label="Sharp">
+                                <text x="82" y="27" text-anchor="middle" fill="#E60012" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="22" letter-spacing="2">SHARP</text>
+                            </svg>
+                        </div>
+
+                        <!-- 12. SAMSUNG -->
+                        <div class="bg-white rounded-2xl w-full h-16 sm:h-20 flex items-center justify-center px-3 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <svg viewBox="0 0 170 48" class="h-11 sm:h-12 w-auto" aria-label="Samsung">
+                                <ellipse cx="85" cy="24" rx="68" ry="18" transform="rotate(-10 85 24)" fill="#1428A0"/>
+                                <text x="85" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Impact, 'Arial Narrow', sans-serif" font-weight="700" font-size="18" letter-spacing="2">SAMSUNG</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Layanan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Layanan 1: AC -->
+                <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/70 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-900/5 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center mb-6 shadow-md shadow-brand-600/20">
+                            <i data-lucide="wind" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-3">Service & Cuci AC</h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Perawatan berkala maupun perbaikan berat untuk AC Split, Cassette, dan Standing Floor untuk rumah, kos, maupun perkantoran.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Cuci steam bersih & anti bau</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Tambah & isi ulang Freon (R32, R410A, R22)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Atasi AC bocor air, berisik, & mati total</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Bongkar pasang AC pindah lokasi</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/6281381093162?text=Halo%20Salsabila%20Jaya%20Teknik%2C%20saya%20mau%20tanya%20biaya%20service%20AC." 
+                        target="_blank" rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-600 text-brand-600 hover:text-white border border-brand-200 hover:border-brand-600 font-bold py-3 px-4 rounded-xl text-sm transition">
+                        <span>Konsultasi Service AC</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Layanan 2: Kulkas -->
+                <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/70 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-900/5 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center mb-6 shadow-md shadow-brand-600/20">
+                            <i data-lucide="snowflake" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-3">Service Kulkas & Freezer</h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Penanganan cepat untuk kulkas 1 pintu, 2 pintu, side-by-side, chiller, hingga chest freezer usaha kuliner Anda.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Kulkas nyala tapi tidak dingin / tidak beku</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Perbaikan kebocoran pipa & isi freon</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Ganti kompresor, thermostat, & defrost</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Atasi bunga es menumpuk & karet pintu</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/6281381093162?text=Halo%20Salsabila%20Jaya%20Teknik%2C%20saya%20mau%20tanya%20biaya%20service%20Kulkas." 
+                        target="_blank" rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-600 text-brand-600 hover:text-white border border-brand-200 hover:border-brand-600 font-bold py-3 px-4 rounded-xl text-sm transition">
+                        <span>Konsultasi Service Kulkas</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Layanan 3: Mesin Cuci -->
+                <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200/70 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-900/5 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center mb-6 shadow-md shadow-brand-600/20">
+                            <i data-lucide="disc" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-3">Service Mesin Cuci</h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Ahli perbaikan mesin cuci 2 tabung, 1 tabung (Top Loading), maupun Front Loading (bukaan depan) langsung di rumah.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Air tidak mau keluar / pembuangan mampet</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Tabung tidak berputar atau pengering mati</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Perbaikan modul PCB error & water level</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <span>Ganti dinamo, gearbox, & vanbelt</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/6281381093162?text=Halo%20Salsabila%20Jaya%20Teknik%2C%20saya%20mau%20tanya%20biaya%20service%20Mesin%20Cuci." 
+                    target="_blank" rel="noopener noreferrer"
+                    class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-600 text-brand-600 hover:text-white border border-brand-200 hover:border-brand-600 font-bold py-3 px-4 rounded-xl text-sm transition">
+                        <span>Konsultasi Mesin Cuci</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. KEUNGGULAN LAYANAN                                                 -->
+    <!-- ===================================================================== -->
+    <section id="keunggulan" class="py-16 lg:py-24 bg-brand-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-brand-100 font-bold text-sm tracking-wider uppercase">Mengapa Memilih Kami?</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold mt-2 mb-4">
+                    Standar Pelayanan Jujur, Rapi & Bergaransi
+                </h2>
+                <p class="text-brand-100/80 text-base">
+                    Kepercayaan Anda adalah aset utama kami. Setiap pengerjaan dilakukan sesuai SOP demi keamanan perangkat elektronik Anda.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Poin 1 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-3xl p-6">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/30 text-brand-100 flex items-center justify-center mb-5">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Garansi Servis Jelas</h3>
+                    <p class="text-sm text-brand-100/80 leading-relaxed">
+                        Setiap perbaikan dan penggantian sparepart dilindungi garansi hingga 30 hari. Keluhan yang sama kami tangani gratis.
+                    </p>
+                </div>
+
+                <!-- Poin 2 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-3xl p-6">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/30 text-brand-100 flex items-center justify-center mb-5">
+                        <i data-lucide="receipt" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Estimasi Biaya Transparan</h3>
+                    <p class="text-sm text-brand-100/80 leading-relaxed">
+                        Teknisi akan mengecek kerusakan dan menginformasikan rincian biaya di awal sebelum pengerjaan dimulai. Tanpa biaya tersembunyi.
+                    </p>
+                </div>
+
+                <!-- Poin 3 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-3xl p-6">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/30 text-brand-100 flex items-center justify-center mb-5">
+                        <i data-lucide="home" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Home Service Cepat</h3>
+                    <p class="text-sm text-brand-100/80 leading-relaxed">
+                        Layanan panggilan langsung ke rumah, apartemen, kos, atau kantor di seluruh wilayah Bekasi dan Jakarta.
+                    </p>
+                </div>
+
+                <!-- Poin 4 -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-3xl p-6">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/30 text-brand-100 flex items-center justify-center mb-5">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Teknisi Berpengalaman</h3>
+                    <p class="text-sm text-brand-100/80 leading-relaxed">
+                        Ditangani oleh teknisi terlatih, sopan, rapi, dan dilengkapi peralatan kerja modern untuk hasil maksimal.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. ALUR PEMESANAN / CARA KERJA                                        -->
+    <!-- ===================================================================== -->
+    <section id="cara-kerja" class="py-16 lg:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-brand-600 font-bold text-sm tracking-wider uppercase">Proses Praktis</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-2 mb-4">
+                    4 Langkah Mudah Panggil Teknisi
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Tidak perlu menunggu lama. Kami merancang alur pemesanan yang ringkas agar perangkat Anda segera normal kembali.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Langkah 1 -->
+                <div class="relative bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center mb-5">1</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Konsultasi via WA</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Hubungi admin kami melalui WhatsApp, sampaikan jenis perangkat, keluhan kerusakan, serta alamat lokasi Anda.
+                    </p>
+                </div>
+
+                <!-- Langkah 2 -->
+                <div class="relative bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center mb-5">2</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Penjadwalan Kunjungan</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Tentukan waktu kunjungan yang paling sesuai dengan kesibukan Anda (bisa hari yang sama / Same Day Service).
+                    </p>
+                </div>
+
+                <!-- Langkah 3 -->
+                <div class="relative bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center mb-5">3</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Pengecekan & Estimasi</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Teknisi tiba di lokasi, melakukan pengecekan menyeluruh, lalu menjelaskan sumber masalah dan rincian biayanya.
+                    </p>
+                </div>
+
+                <!-- Langkah 4 -->
+                <div class="relative bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-extrabold flex items-center justify-center mb-5">4</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Perbaikan & Garansi</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Setelah Anda setuju, perbaikan langsung dikerjakan di tempat hingga tuntas, diuji coba, dan diberikan nota garansi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. TESTIMONI PELANGGAN (GAYA LATAR FOTO GELAP 2 KOLOM)                -->
+    <!-- ===================================================================== -->
+    <section id="testimoni" class="relative py-20 lg:py-28 bg-slate-900 text-white overflow-hidden">
+    <!-- Foto Background (opsional, otomatis gelap transparan) -->
+    <img src="images/testimoni/bg-testimoni.jpeg" 
+        alt="Latar Belakang Testimoni" 
+        class="absolute inset-0 w-full h-full object-cover opacity-100">
+    
+    <!-- Lapisan Overlay Gelap agar Teks Tetap Jelas -->
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <!-- Konten Utama Testimoni -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-center mb-14 tracking-tight">
+            Testimoni
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 items-start">
+            
+            <!-- Testimoni 1: Andri -->
+            <div class="flex flex-col items-center text-center">
+                <p class="text-base sm:text-lg leading-relaxed text-white/95 max-w-md mb-8">
+                    Sudah menjadi langganan salsabila jaya teknik selama 2 tahunan. Selalu puas dengan layanannya, cepat dan tepat waktu, harga juga lebih terjangkau.
+                </p>
+                <div class="flex items-center gap-4 text-left">
+                    <img src="images/testimoni/andri.png" 
+                        alt="Foto Andri" 
+                        class="w-16 h-16 rounded-full object-cover border-2 border-white/30 shadow-md shrink-0">
+                    <div>
+                        <p class="text-base font-bold text-white leading-tight">Andri</p>
+                        <p class="text-sm text-white/80">Pemilik Rumah</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimoni 2: Indira -->
+            <div class="flex flex-col items-center text-center">
+                <p class="text-base sm:text-lg leading-relaxed text-white/95 max-w-md mb-8">
+                    Kami percayakan segala kebutuhan perbaikan dan perawatan peralatan elektronik di perusahaan kami kepada tim salsabila jaya teknik. Terimakasih 👍
+                </p>
+                <div class="flex items-center gap-4 text-left">
+                    <img src="images/testimoni/indira.jpg" 
+                        alt="Foto Indira" 
+                        class="w-16 h-16 rounded-full object-cover border-2 border-white/30 shadow-md shrink-0">
+                    <div>
+                        <p class="text-base font-bold text-white leading-tight">Indira</p>
+                        <p class="text-sm text-white/80">Manajer PT. Sabena</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimoni 3: Anggi -->
+            <div class="flex flex-col items-center text-center">
+                <p class="text-base sm:text-lg leading-relaxed text-white/95 max-w-md mb-8">
+                    Kemarin saya service mesin cuci, AC dan kulkas Alhamdulillah bisa di service semua terimakasih banyak salsabila jaya teknik atas jasa servicenya 👍👍👍👍👍
+                </p>
+                <div class="flex items-center gap-4 text-left">
+                    <img src="images/testimoni/anggi.png" 
+                        alt="Foto Indira" 
+                        class="w-16 h-16 rounded-full object-cover border-2 border-white/30 shadow-md shrink-0">
+                    <div>
+                        <p class="text-base font-bold text-white leading-tight">Anggi</p>
+                        <p class="text-sm text-white/80">Customer</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+            <!-- Bagian FAQ (Tanya Jawab) -->
+            <section id="faq" class="py-16 lg:py-24 bg-white border-t border-slate-100">
+                <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-brand-600 font-bold text-sm tracking-wider uppercase">Pertanyaan Umum (FAQ)</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+                        Hal yang Sering Ditanyakan Pelanggan
+                    </h2>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item active bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden">
+                        <button class="faq-btn w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:text-brand-600 transition">
+                            <span>Berapa biaya pengecekan jika teknisi datang ke rumah?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                            Jika Anda setuju melanjutkan perbaikan bersama kami, <strong>biaya pengecekan GRATIS</strong> (Anda hanya membayar biaya jasa servis/sparepart). Jika setelah dicek Anda memutuskan membatalkan perbaikan, hanya dikenakan biaya transportasi & pengecekan ringan sesuai jarak lokasi.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden">
+                        <button class="faq-btn w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:text-brand-600 transition">
+                            <span>Area mana saja yang dijangkau oleh Salsabila Jaya Teknik?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                            Kami melayani seluruh wilayah <strong>Kota & Kabupaten Bekasi</strong> (Bekasi Barat, Timur, Selatan, Utara, Jatiasih, Pondok Gede, Tambun, Cikarang) serta seluruh area <strong>DKI Jakarta</strong> (Jakarta Timur, Selatan, Pusat, Utara, dan Barat).
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden">
+                        <button class="faq-btn w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:text-brand-600 transition">
+                            <span>Apakah hari Minggu atau tanggal merah tetap buka?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                            Ya, kami tetap beroperasi setiap hari (Senin – Minggu) termasuk hari libur nasional mulai pukul 07.30 hingga 18.00 WIB untuk membantu kebutuhan darurat Anda.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="faq-item bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden">
+                        <button class="faq-btn w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:text-brand-600 transition">
+                            <span>Bagaimana cara klaim garansi jika terjadi masalah setelah servis?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-answer px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                            Cukup simpan nota pembayaran digital/fisik dari teknisi kami dan hubungi nomor WhatsApp resmi kami di <strong>0813-8109-3162</strong>. Teknisi kami akan menjadwalkan kunjungan ulang tanpa dikenakan biaya jasa lagi.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BANNER CTA PENUTUP                                                    -->
+    <!-- ===================================================================== -->
+    <section class="py-14 bg-brand-600 text-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl sm:text-3xl font-extrabold mb-4">
+                Butuh Teknisi Datang Hari Ini?
+            </h2>
+            <p class="text-brand-100 text-base sm:text-lg mb-8 max-w-2xl mx-auto">
+                Jangan biarkan kerusakan elektronik mengganggu kenyamanan keluarga Anda. Konsultasikan keluhan Anda sekarang, gratis!
+            </p>
+            <a href="https://wa.me/6281381093162?text=Halo%20Salsabila%20Jaya%20Teknik%2C%20saya%20butuh%20teknisi%20datang%20hari%20ini." 
+                target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 bg-white text-brand-700 hover:bg-slate-100 font-extrabold text-base px-8 py-4 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5">
+                <i data-lucide="message-circle" class="w-5 h-5 text-emerald-600"></i>
+                <span>Chat WhatsApp: 0813-8109-3162</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. FOOTER LENGKAP DENGAN ALAMAT, JAM OPERASIONAL & PETA LOKASI        -->
+    <!-- ===================================================================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                
+                <!-- Kolom 1: Identitas Usaha -->
+                <div class="lg:col-span-4">
+                    <div class="flex items-center gap-3 mb-4">
+                        <!-- Logo Bengkel di Footer dari folder images/ -->
+                        <img src="images/logo/logo.png" alt="Logo Salsabila Jaya Teknik" class="w-11 h-11 rounded-xl object-contain bg-white p-1">
+                        <span class="font-extrabold text-xl text-white">Salsabila Jaya Teknik</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        Penyedia jasa perbaikan dan perawatan elektronik rumah tangga & perkantoran terpercaya di Bekasi dan Jakarta. Mengutamakan kejujuran, kecepatan, dan garansi resmi.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://wa.me/6281381093162" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white px-4 py-2 rounded-xl text-sm font-semibold transition">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>0813-8109-3162</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Alamat & Jam Operasional -->
+                <div class="lg:col-span-4 space-y-5">
+                    <h3 class="text-white font-bold text-base uppercase tracking-wider">Workshop & Kontak</h3>
+                    
+                    <div class="flex items-start gap-3 text-sm">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-brand-500 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="font-semibold text-white">Alamat Bengkel:</p>
+                            <!-- PLACEHOLDER: Silakan ganti dengan alamat jalan lengkap bengkel Anda -->
+                            <p class="text-slate-400 mt-0.5">Bekasi Timur, Kota Bekasi, Jawa Barat (layanan Home Service) </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 text-sm">
+                        <i data-lucide="clock" class="w-5 h-5 text-brand-500 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="font-semibold text-white">Jam Operasional:</p>
+                            <p class="text-slate-400 mt-0.5">Setiap Hari (Senin – Minggu): 07.30 – 18.00 WIB</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 text-sm">
+                        <i data-lucide="navigation" class="w-5 h-5 text-brand-500 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="font-semibold text-white">Area Jangkauan:</p>
+                            <p class="text-slate-400 mt-0.5">Seluruh Kota/Kab. Bekasi & DKI Jakarta</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom 3: Peta Lokasi (Google Maps Embed) -->
+                <div class="lg:col-span-4">
+                    <h3 class="text-white font-bold text-base uppercase tracking-wider mb-4">Peta Lokasi</h3>
+                    <div class="w-full h-48 rounded-2xl overflow-hidden border border-slate-800 bg-slate-800">
+                        <!-- PLACEHOLDER: Anda dapat mengganti URL src iframe di bawah dengan link embed Google Maps titik lokasi persis bengkel Anda -->
+                        <iframe 
+                            title="Lokasi Salsabila Jaya Teknik Bekasi"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253813.64457583657!2d106.80523749257408!3d-6.284989293002327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698d8546ad633d%3A0x79e8de8965402078!2sKota%20Bks%2C%20Jawa%20Barat!5e0!3m2!1sid!2sid!4v1798461556795!5m2!1sid!2sid"
+                            class="w-full h-full border-0" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="current-year"></span> Salsabila Jaya Teknik.</p>
+                <p>Jasa Service AC, Kulkas & Mesin Cuci Bergaransi Bekasi - Jakarta</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING WHATSAPP BUTTON (TAMPIL DI POJOK KANAN BAWAH)                -->
+    <!-- ===================================================================== -->
+    <a href="https://wa.me/6281381093162?text=Halo%20Salsabila%20Jaya%20Teknik%2C%20saya%20ingin%20konsultasi%20perbaikan%20elektronik." 
+        target="_blank" rel="noopener noreferrer"
+        aria-label="Chat via WhatsApp"
+        class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3.5 rounded-full shadow-2xl shadow-emerald-900/40 transition transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span class="font-bold text-sm pr-1">Chat Teknisi</span>
+    </a>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERAKTIVITAS                                             -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. Inisialisasi Ikon Lucide
+        lucide.createIcons();
+
+        // 2. Set Tahun Otomatis di Footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 3. Toggle Menu Navigasi Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tutup menu mobile otomatis saat tautan diklik
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 4. Interaksi Accordion FAQ
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-btn');
+            btn.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // 5. Form Booking Cepat -> Redirect ke WhatsApp dengan Format Pesan Otomatis
+        const bookingForm = document.getElementById('wa-booking-form');
+        const NOMOR_WA_BISNIS = '6281381093162';
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nama = document.getElementById('nama').value.trim();
+            const perangkat = document.getElementById('perangkat').value;
+            const keluhan = document.getElementById('keluhan').value.trim();
+            const lokasi = document.getElementById('lokasi').value.trim();
+
+            const pesan = `Halo *Salsabila Jaya Teknik*, saya ingin booking layanan teknisi ke lokasi:\n\n` +
+                          `• *Nama:* ${nama}\n` +
+                          `• *Perangkat:* ${perangkat}\n` +
+                          `• *Keluhan:* ${keluhan}\n` +
+                          `• *Lokasi:* ${lokasi}\n\n` +
+                        `Mohon informasi estimasi biaya dan jadwal kedatangannya. Terima kasih.`;
+
+            const urlWhatsApp = `https://wa.me/${NOMOR_WA_BISNIS}?text=${encodeURIComponent(pesan)}`;
+            window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+        });
+    </script>
+</body>
+</html>
